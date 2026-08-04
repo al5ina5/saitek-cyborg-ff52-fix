@@ -45,15 +45,15 @@ For the legacy FF52 package this CLSID is `{0B902069-F014-4ce5-93C9-B41E169CCE56
 
 ## Calibration and drift
 
-The old Saitek panel may expose no calibration wizard. `calibrate-directinput.ps1` samples the untouched stick through Windows' joystick API, backs up the existing DirectInput profile to the Desktop, and writes min/center/max values for X, Y, throttle, and rudder:
+The old Saitek panel may expose no calibration wizard. `calibrate-directinput.ps1` samples the untouched stick and its full travel through Windows' joystick API, backs up the existing DirectInput profile to the Desktop, and writes the measured center points using the legacy layer's logical 0/65535 range:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\calibrate-directinput.ps1
 ```
 
-Keep the stick physically centered and untouched while it samples. Restart games after calibration. Calibration corrects a stable center offset; it cannot repair a worn potentiometer or mechanical looseness. Add a small in-game deadzone if hardware wear still causes movement.
+Keep the stick physically centered and untouched when requested, and move each control fully through its travel when prompted. The throttle has no spring center, so its midpoint is calculated from its measured range. Restart games after calibration. Calibration corrects a stable center offset; it cannot repair a worn potentiometer or mechanical looseness. Add a small in-game deadzone if hardware wear still causes movement.
 
-To verify the resulting values through DirectInput, run `check_directinput.ps1` from a PowerShell window. A healthy centered device reports stable values close to 32767 on each axis in the default 0–65535 range.
+To verify the resulting values through DirectInput, run `check_directinput.ps1` from a PowerShell window. This legacy device reports calibrated values on an approximately 0–255 scale; a centered main stick and rudder should remain near 128 and stable.
 
 ## What was wrong
 
